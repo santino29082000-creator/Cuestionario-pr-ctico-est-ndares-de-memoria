@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario Interactivo · Estándares de Memoria 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f0f4f8;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            --text-light: #64748b;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --success: #059669;
+            --success-light: #d1fae5;
+            --success-border: #10b981;
+            --error: #dc2626;
+            --error-light: #fee2e2;
+            --error-border: #ef4444;
+            --warning: #d97706;
+            --warning-light: #fef3c7;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1), 0 4px 10px rgba(0, 0, 0, 0.08);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font);
+            background: linear-gradient(135deg, #eef2f7 0%, #e8ecf1 30%, #f0f4f8 60%, #e6edf5 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Contenedor principal */
+        .app-container {
+            width: 100%;
+            max-width: 780px;
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        .app-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #1e3a5f 100%);
+            padding: 20px 28px;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+        .app-header::after {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .app-header .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+        .app-header .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .app-header .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .app-header h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+        .app-header .subtitle {
+            font-size: 0.78rem;
+            font-weight: 400;
+            opacity: 0.75;
+            letter-spacing: 0.01em;
+        }
+        .app-header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            backdrop-filter: blur(4px);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Barra de progreso */
+        .progress-section {
+            padding: 16px 28px 8px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .progress-info .respondidas {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .progress-bar-track {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%);
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0%;
+            position: relative;
+        }
+        .progress-bar-fill::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 20px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 20px;
+            animation: shimmer 1.8s infinite;
+        }
+        @keyframes shimmer {
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Cuerpo principal */
+        .main-content {
+            padding: 24px 28px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Indicador de pregunta */
+        .question-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            width: fit-content;
+            letter-spacing: 0.02em;
+        }
+        .question-indicator .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: pulse-dot 1.5s infinite;
+        }
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.6);
+                opacity: 0.5;
+            }
+        }
+
+        /* Enunciado */
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.6;
+            letter-spacing: -0.01em;
+            padding: 4px 0;
+        }
+
+        /* Opciones */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            list-style: none;
+        }
+        .option-item {
+            display: flex;
+            align-items: stretch;
+            cursor: pointer;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            background: #fafbfc;
+            transition: all var(--transition);
+            overflow: hidden;
+            position: relative;
+        }
+        .option-item:hover:not(.disabled) {
+            border-color: #93c5fd;
+            background: #eff6ff;
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-1px);
+        }
+        .option-item:active:not(.disabled) {
+            transform: scale(0.985);
+            transition: transform 0.1s;
+        }
+        .option-item.disabled {
+            cursor: default;
+            pointer-events: none;
+        }
+        .option-item.correct {
+            border-color: var(--success-border) !important;
+            background: var(--success-light) !important;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.08);
+        }
+        .option-item.incorrect {
+            border-color: var(--error-border) !important;
+            background: var(--error-light) !important;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.08);
+        }
+        .option-item.reveal-correct {
+            border-color: var(--success-border) !important;
+            background: #f0fdf4 !important;
+        }
+        .option-letter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            min-width: 48px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            background: #f1f5f9;
+            border-right: 2px solid var(--border);
+            transition: all var(--transition);
+            letter-spacing: 0.03em;
+        }
+        .option-item.correct .option-letter {
+            background: #059669;
+            color: #fff;
+            border-right-color: #059669;
+        }
+        .option-item.incorrect .option-letter {
+            background: #dc2626;
+            color: #fff;
+            border-right-color: #dc2626;
+        }
+        .option-item.reveal-correct .option-letter {
+            background: #059669;
+            color: #fff;
+            border-right-color: #059669;
+        }
+        .option-text {
+            padding: 14px 16px;
+            flex: 1;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text);
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+        }
+        .option-item.correct .option-text,
+        .option-item.incorrect .option-text {
+            font-weight: 600;
+        }
+        .option-icon {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            min-width: 40px;
+            font-size: 1.3rem;
+        }
+        .option-item.correct .option-icon,
+        .option-item.incorrect .option-icon,
+        .option-item.reveal-correct .option-icon {
+            display: flex;
+        }
+        .option-item.correct .option-icon::after {
+            content: '✓';
+            color: #059669;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        .option-item.incorrect .option-icon::after {
+            content: '✗';
+            color: #dc2626;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        .option-item.reveal-correct .option-icon::after {
+            content: '✓';
+            color: #059669;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        /* Justificación */
+        .justification-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding: 16px 18px;
+            margin-top: 4px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            animation: slideIn 0.35s ease-out;
+            display: none;
+        }
+        .justification-box.visible {
+            display: block;
+        }
+        .justification-box .just-label {
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .justification-box.correct-just {
+            border-left-color: var(--success-border);
+            background: #f0fdf4;
+        }
+        .justification-box.correct-just .just-label {
+            color: #059669;
+        }
+        .justification-box.incorrect-just {
+            border-left-color: var(--error-border);
+            background: #fef2f2;
+        }
+        .justification-box.incorrect-just .just-label {
+            color: #dc2626;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Navegación */
+        .nav-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 0 0;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 11px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            letter-spacing: 0.01em;
+            font-family: var(--font);
+            white-space: nowrap;
+        }
+        .nav-btn:active {
+            transform: scale(0.96);
+            transition: transform 0.1s;
+        }
+        .btn-prev {
+            background: #f1f5f9;
+            color: var(--text-secondary);
+            border: 1.5px solid #e2e8f0;
+        }
+        .btn-prev:hover {
+            background: #e2e8f0;
+            color: var(--text);
+            border-color: #cbd5e1;
+        }
+        .btn-prev:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .btn-next {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+        }
+        .btn-next:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+            transform: translateY(-1px);
+        }
+        .btn-finish {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+            font-weight: 700;
+        }
+        .btn-finish:hover {
+            box-shadow: 0 4px 16px rgba(217, 119, 6, 0.45);
+            transform: translateY(-1px);
+            filter: brightness(1.05);
+        }
+        .btn-restart {
+            background: #fff;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            font-weight: 700;
+        }
+        .btn-restart:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-dark);
+        }
+
+        /* Pantalla de resultados */
+        .results-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 30px 20px;
+            gap: 20px;
+            animation: fadeInUp 0.5s ease-out;
+        }
+        .results-screen.active {
+            display: flex;
+        }
+        .results-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            font-weight: 800;
+            position: relative;
+        }
+        .results-circle.excellent {
+            background: conic-gradient(#10b981 0deg, #10b981 var(--pct), #e2e8f0 var(--pct));
+        }
+        .results-circle.good {
+            background: conic-gradient(#6366f1 0deg, #6366f1 var(--pct), #e2e8f0 var(--pct));
+        }
+        .results-circle.fair {
+            background: conic-gradient(#f59e0b 0deg, #f59e0b var(--pct), #e2e8f0 var(--pct));
+        }
+        .results-circle.poor {
+            background: conic-gradient(#ef4444 0deg, #ef4444 var(--pct), #e2e8f0 var(--pct));
+        }
+        .results-circle .inner-circle {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            box-shadow: var(--shadow-md);
+        }
+        .results-circle .percentage {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1;
+        }
+        .results-circle .pct-symbol {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .results-summary {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .results-summary strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+        .results-emoji {
+            font-size: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .app-container {
+                border-radius: var(--radius-lg);
+            }
+            .app-header {
+                padding: 16px 18px;
+            }
+            .app-header h1 {
+                font-size: 1rem;
+            }
+            .app-header .badge {
+                font-size: 0.7rem;
+                padding: 4px 10px;
+            }
+            .main-content {
+                padding: 18px 16px 16px;
+                gap: 14px;
+            }
+            .progress-section {
+                padding: 12px 16px 6px;
+            }
+            .question-text {
+                font-size: 0.98rem;
+            }
+            .option-text {
+                font-size: 0.88rem;
+                padding: 12px 10px;
+            }
+            .option-letter {
+                width: 38px;
+                min-width: 38px;
+                font-size: 0.9rem;
+            }
+            .nav-btn {
+                padding: 10px 16px;
+                font-size: 0.82rem;
+                border-radius: 22px;
+            }
+            .nav-section {
+                gap: 8px;
+            }
+            .results-circle {
+                width: 120px;
+                height: 120px;
+            }
+            .results-circle .inner-circle {
+                width: 94px;
+                height: 94px;
+            }
+            .results-circle .percentage {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container" id="appContainer">
+        <!-- Header -->
+        <div class="app-header">
+            <div class="header-top">
+                <div class="logo-area">
+                    <div class="logo-icon">🧠</div>
+                    <div>
+                        <h1>Estándares de Memoria 2026</h1>
+                        <span class="subtitle">CAMM2 · CXL · DDR6</span>
+                    </div>
+                </div>
+                <span class="badge">🔒 Práctica Técnica</span>
+            </div>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="progress-section" id="progressSection">
+            <div class="progress-info">
+                <span>Progreso</span>
+                <span class="respondidas" id="respondidasCount">0 / 20 respondidas</span>
+            </div>
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- Contenido principal (preguntas) -->
+        <div class="main-content" id="mainContent">
+            <div class="question-indicator" id="questionIndicator">
+                <span class="dot"></span> <span id="qIndicatorText">Pregunta 1 de 20</span>
+            </div>
+            <p class="question-text" id="questionText"></p>
+            <ul class="options-list" id="optionsList"></ul>
+            <div class="justification-box" id="justificationBox">
+                <span class="just-label" id="justLabel">Justificación</span>
+                <span id="justText"></span>
+            </div>
+            <div class="nav-section">
+                <button class="nav-btn btn-prev" id="btnPrev" title="Pregunta anterior">← Anterior</button>
+                <button class="nav-btn btn-finish" id="btnFinish" title="Finalizar práctica">🏁 Finalizar</button>
+                <button class="nav-btn btn-next" id="btnNext" title="Siguiente pregunta">Siguiente →</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de resultados -->
+        <div class="results-screen" id="resultsScreen">
+            <div class="results-emoji" id="resultsEmoji">🎯</div>
+            <div class="results-circle" id="resultsCircle">
+                <div class="inner-circle">
+                    <span class="percentage" id="resultsPercentage">0</span>
+                    <span class="pct-symbol">%</span>
+                </div>
+            </div>
+            <div class="results-summary" id="resultsSummary"></div>
+            <button class="nav-btn btn-restart" id="btnRestart">🔄 Volver a intentar (nuevo orden)</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ==================== BLOQUEO DE HERRAMIENTAS DE INSPECCIÓN ====================
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            document.addEventListener('keydown', function(e) {
+                // F12
+                if (e.keyCode === 123) {
+                    e.preventDefault();
+                    return false;
+                }
+                // Ctrl+Shift+I / Ctrl+Shift+J / Ctrl+Shift+C
+                if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) {
+                    e.preventDefault();
+                    return false;
+                }
+                // Ctrl+U
+                if (e.ctrlKey && e.keyCode === 85) {
+                    e.preventDefault();
+                    return false;
+                }
+                // Ctrl+S
+                if (e.ctrlKey && e.keyCode === 83) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            // Detección de apertura de DevTools por resize sospechoso (disuasivo adicional)
+            let devToolsOpen = false;
+            const threshold = 160;
+            const checkDevTools = function() {
+                const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+                const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+                if (widthThreshold || heightThreshold) {
+                    if (!devToolsOpen) {
+                        devToolsOpen = true;
+                        // Opcional: mostrar advertencia sutil
+                        console.clear();
+                        console.log('%c⚠️ Modo práctica: se recomienda no usar herramientas de inspección.',
+                            'color: #f59e0b; font-size:14px;');
+                    }
+                } else {
+                    devToolsOpen = false;
+                }
+            };
+            window.addEventListener('resize', checkDevTools);
+            checkDevTools();
+
+            // ==================== DATOS DEL CUESTIONARIO ====================
+            const questionsData = [{
+                id: 1,
+                text: 'Ante un escenario de fallos intermitentes por vibración en dispositivos de <em>edge computing</em> con módulos SO-DIMM, ¿cuál es la ventaja mecánica fundamental al migrar a CAMM2?',
+                options: [
+                    'Implementar una interfaz de inserción vertical reforzada.',
+                    'Utilizar un sistema de montaje plano atornillado a la placa.',
+                    'Aumentar la tensión de retención en las ranuras laterales.',
+                    'Reducir la masa total del módulo para evitar el balanceo.',
+                    'Sustituir los contactos de pin por una conexión soldada.'
+                ],
+                correctIndex: 1,
+                justification: 'CAMM2 sustituye la ranura física por un módulo plano atornillado horizontalmente, eliminando los problemas mecánicos del formato SO-DIMM. Los otros distractores proponen soluciones que no corresponden al estándar CAMM2 o mantienen el formato vertical defectuoso.'
+            }, {
+                id: 2,
+                text: 'En una arquitectura de rack de IA, ¿cuál es la función crítica del protocolo PCIe dentro de la implementación de CXL?',
+                options: [
+                    'Facilitar la duplicación de datos entre CPUs y NPUs.',
+                    'Gestionar el suministro eléctrico de los bancos externos.',
+                    'Separar físicamente la memoria RAM de la unidad de CPU.',
+                    'Priorizar el ancho de banda sobre la latencia de acceso.',
+                    'Codificar las señales de datos para reducir el consumo.'
+                ],
+                correctIndex: 2,
+                justification: 'El manual especifica que CXL utiliza el protocolo PCIe para separar físicamente la RAM de la CPU, transformándola en un "pool" compartido. Las otras opciones describen funciones inexistentes o contrarias a los objetivos de CXL.'
+            }, {
+                id: 3,
+                text: 'Un centro de datos requiere duplicar su ancho de banda de memoria manteniendo el mismo presupuesto térmico. ¿Qué característica de DDR6 permite este equilibrio?',
+                options: [
+                    'El uso de voltajes de operación superiores a los 1.2V.',
+                    'La integración de pre-fetchers de tipo predictivo.',
+                    'El empleo de codificación avanzada de señal de datos.',
+                    'La eliminación de la corrección de errores en el chip.',
+                    'El aumento de la densidad física de los módulos RAM.'
+                ],
+                correctIndex: 2,
+                justification: 'DDR6 logra superar los 12,800 MT/s mediante codificación avanzada de señal, logrando una reducción estructural del 30% en el consumo por transferencia. Las opciones A, D y E contradicen las especificaciones técnicas de eficiencia y fiabilidad de DDR6.'
+            }, {
+                id: 4,
+                text: 'Al diagnosticar "micro-stuttering" en un brazo robótico de alta velocidad, ¿qué métrica debe optimizarse prioritariamente según el manual?',
+                options: [
+                    'El volumen máximo de datos medido en MT/s.',
+                    'El perfil de voltaje configurado en la BIOS.',
+                    'El tiempo de despacho medido en ciclos CAS.',
+                    'El ancho de banda total del canal de memoria.',
+                    'La capacidad total instalada en el sistema.'
+                ],
+                correctIndex: 2,
+                justification: 'El manual indica que la latencia (medida en ciclos CAS) es vital para la robótica de reflejos y que "mucho ancho de banda no compensa una mala latencia". El micro-stuttering se vincula directamente a retrasos en el acceso, no solo al volumen de datos.'
+            }, {
+                id: 5,
+                text: '¿Por qué se considera que la memoria "atada" (tied) es una deuda técnica masiva en la planificación de nuevos clústeres?',
+                options: [
+                    'Por impedir la expansión dinámica de recursos de memoria.',
+                    'Por requerir actualizaciones constantes de software BIOS.',
+                    'Por aumentar la latencia entre la CPU y la unidad NPU.',
+                    'Por limitar la velocidad de transferencia a niveles legacy.',
+                    'Por generar interferencia electromagnética en el chasis.'
+                ],
+                correctIndex: 0,
+                justification: 'La Regla 4 del manual establece que ningún clúster debe aprobarse sin infraestructura para CXL; la memoria atada impide el "pooling" fluido y la escalabilidad desvinculada que define el estándar 2026.'
+            }, {
+                id: 6,
+                text: 'En el proceso de despliegue de CAMM2, ¿cuál es el propósito técnico del paso de "Compresión"?',
+                options: [
+                    'Reducir el grosor físico del módulo sobre la placa.',
+                    'Sellar el puente eléctrico mediante torque uniforme.',
+                    'Activar el perfil de voltaje avanzado en la memoria.',
+                    'Incrementar la velocidad de transferencia de datos.',
+                    'Proteger los componentes internos del calor extremo.'
+                ],
+                correctIndex: 1,
+                justification: 'El paso de compresión consiste en aplicar torque uniforme en los tornillos para "sellar el puente eléctrico" entre el módulo y la placa base. No es una medida puramente mecánica de espacio o térmica.'
+            }, {
+                id: 7,
+                text: 'Si un sistema de visión artificial satura su RAM antes de que el procesador alcance su límite, ¿cuál es el diagnóstico arquitectónico correcto?',
+                options: [
+                    'Insuficiencia en la velocidad de reloj del procesador.',
+                    'Existencia de un cuello de botella en el subsistema.',
+                    'Degradación de señal por interferencia en la placa.',
+                    'Configuración errónea del canal dual en el sistema.',
+                    'Exceso de latencia en los ciclos de precarga de RAM.'
+                ],
+                correctIndex: 1,
+                justification: 'Las fuentes señalan que cuando la infraestructura de memoria no puede alimentar al procesador, el subsistema de memoria se convierte en el "límite real del rendimiento" o cuello de botella.'
+            }, {
+                id: 8,
+                text: '¿Qué diferencia a la "Fiabilidad" del estándar 2026 frente a la transición DDR5?',
+                options: [
+                    'La dependencia total de la corrección por software.',
+                    'La implementación de ECC On-Die de nivel básico.',
+                    'La integración de ECC Avanzado de hasta 64Gb.',
+                    'La eliminación de errores mediante bajo voltaje.',
+                    'La reducción de la latencia en el bus de direcciones.'
+                ],
+                correctIndex: 2,
+                justification: 'La Matriz de Transición Arquitectónica especifica que mientras DDR5 tiene ECC On-Die básico, el estándar 2026 (DDR6/CAMM2) utiliza "ECC Avanzado (64Gb+)".'
+            }, {
+                id: 9,
+                text: '¿Cómo afecta la eliminación del volumen vertical de la RAM (vía CAMM2) al diseño de sistemas embebidos rugerizados?',
+                options: [
+                    'Permite el uso de disipadores de calor más pequeños.',
+                    'Facilita la creación de chasis con perfiles más delgados.',
+                    'Aumenta la distancia física entre la CPU y la memoria.',
+                    'Reduce la necesidad de tornillos de fijación externos.',
+                    'Obliga a implementar sistemas de refrigeración líquida.'
+                ],
+                correctIndex: 1,
+                justification: 'Al sustituir la ranura vertical por un módulo plano, se reduce drásticamente el volumen ocupado, lo que impacta directamente en el diseño térmico y físico (perfiles más delgados y eficientes) de los sistemas.'
+            }, {
+                id: 10,
+                text: 'En la sincronización a través de Pre-Fetchers, ¿qué ocurre inmediatamente después de la fase de "Predicción"?',
+                options: [
+                    'El robot ejecuta el movimiento con latencia cero.',
+                    'El procesador escanea los patrones de software.',
+                    'La RAM despacha datos a la caché anticipadamente.',
+                    'El sistema valida el perfil de voltaje del módulo.',
+                    'La NPU accede al pool de memoria desvinculada.'
+                ],
+                correctIndex: 2,
+                justification: 'Según el flujo de sincronización, tras la "Predicción" (donde se adivina qué datos se requieren), sigue la "Precarga", donde la RAM despacha los datos a la caché antes de la solicitud oficial.'
+            }, {
+                id: 11,
+                text: '¿Qué requisito de capacidad define el manual como el "estándar mínimo operativo" para estaciones de IA local?',
+                options: [
+                    'Una configuración base de supervivencia de 32 GB.',
+                    'Un despliegue masivo de módulos de hasta 128 GB.',
+                    'Una capacidad mínima operativa fijada en 64 GB.',
+                    'Un pool externo compartido de capacidad variable.',
+                    'Una densidad de memoria bloqueada de 16 GB.'
+                ],
+                correctIndex: 2,
+                justification: 'La Regla 1 del Manual de Adquisición establece explícitamente que "64 GB es el estándar mínimo operativo para estaciones de Inteligencia Artificial local".'
+            }, {
+                id: 12,
+                text: 'Ante un error de "asfixia geométrica" en el ancho de banda, ¿qué aspecto de la topología debe revisarse?',
+                options: [
+                    'El uso de tornillos de retención sin el torque adecuado.',
+                    'La implementación obligatoria de Dual o Quad-Channel.',
+                    'La versión del protocolo PCIe utilizado en el bus CXL.',
+                    'El tipo de codificación de señal empleado por DDR6.',
+                    'La latencia de los ciclos CAS en aplicaciones críticas.'
+                ],
+                correctIndex: 1,
+                justification: 'La Regla 2 indica que el ancho de banda se "asfixia geométricamente en un solo canal", por lo que la solución es el uso obligatorio de topologías Dual o Quad-Channel.'
+            }, {
+                id: 13,
+                text: '¿Cuál es la principal ventaja operativa de que la NPU lea directamente del pool CXL?',
+                options: [
+                    'Reducir el consumo energético total del rack de IA.',
+                    'Eliminar la latencia dependiente del procesador central.',
+                    'Aumentar la densidad de almacenamiento en el chasis.',
+                    'Evitar la necesidad de instalar módulos CAMM2 locales.',
+                    'Facilitar la actualización de hardware sin apagar el nodo.'
+                ],
+                correctIndex: 1,
+                justification: 'En la fase de "Ejecución" de CXL, se especifica que la NPU lee directamente del pool "sin latencia del procesador central".'
+            }, {
+                id: 14,
+                text: '¿Qué factor técnico permite a CAMM2 alcanzar velocidades superiores a 8,000 MT/s en comparación con SO-DIMM?',
+                options: [
+                    'El aumento de la tensión de operación por encima de 1.1V.',
+                    'El acortamiento drástico de las trazas de datos físicas.',
+                    'El uso de materiales conductores de mayor pureza química.',
+                    'La implementación de refrigeración activa sobre el módulo.',
+                    'La desconexión de la energía estática durante el montaje.'
+                ],
+                correctIndex: 1,
+                justification: 'Al ser un módulo plano atornillado, CAMM2 "acorta drásticamente las trazas de datos", lo que elimina la degradación de señal y permite mayores velocidades.'
+            }, {
+                id: 15,
+                text: 'En la Matriz de Transición Arquitectónica, ¿qué valor de consumo define la "Eficiencia Máxima" del Estándar 2026?',
+                options: [
+                    'Un consumo constante estabilizado en 1.2V.',
+                    'Un nivel de tensión de operación fijo en 1.1V.',
+                    'Un rango de operación situado por debajo de 1.1V.',
+                    'Un aumento del 30% respecto al estándar legado.',
+                    'Una reducción del voltaje supeditada al uso de ECC.'
+                ],
+                correctIndex: 2,
+                justification: 'La matriz indica que para el Estándar 2026 (DDR6/CAMM2), el consumo es "Sub-1.1V (Eficiencia Max)".'
+            }, {
+                id: 16,
+                text: 'Durante la "Configuración" de un sistema CXL, ¿cuál es el rol del hipervisor?',
+                options: [
+                    'Suministrar energía a los módulos de compresión plana.',
+                    'Escanear los patrones de movimiento del software robótico.',
+                    'Mapear el banco externo como un recurso global (pool).',
+                    'Aplicar torque a los tornillos de retención del chasis.',
+                    'Verificar la densidad total de la memoria en la BIOS.'
+                ],
+                correctIndex: 2,
+                justification: 'En el blueprint de CXL, el paso 2 (Configuración) consiste en detectar el banco externo y "mapearlo como un recurso global (pool) en el hipervisor".'
+            }, {
+                id: 17,
+                text: '¿Cuál es el desafío real que enfrentan las fábricas al usar memorias de formato SO-DIMM en el borde?',
+                options: [
+                    'La imposibilidad de alcanzar densidades superiores a 32GB.',
+                    'El alto costo de adquisición frente a los módulos DDR6.',
+                    'Los apagones por sobrecalentamiento y ruido eléctrico.',
+                    'La falta de soporte para protocolos de pooling dinámico.',
+                    'La incompatibilidad estructural con procesadores de IA.'
+                ],
+                correctIndex: 2,
+                justification: 'Las fuentes indican que los dispositivos de <em>edge</em> sufren apagones por sobrecalentamiento e interferencia electromagnética (ruido eléctrico) generada por el formato SO-DIMM y su montaje vertical.'
+            }, {
+                id: 18,
+                text: 'Un ingeniero decide optimizar el presupuesto hacia "latencia extrema" en lugar de "ancho de banda masivo". ¿En qué aplicación es más crítica esta decisión?',
+                options: [
+                    'Renderizado de video en servidores de centros de datos.',
+                    'Aplicaciones de robótica industrial de misión crítica.',
+                    'Almacenamiento masivo de datos históricos en la nube.',
+                    'Entrenamiento de modelos de lenguaje de gran tamaño.',
+                    'Actualización de firmwares en dispositivos IoT básicos.'
+                ],
+                correctIndex: 1,
+                justification: 'El manual asocia la latencia extrema con la ejecución instantánea y la robótica de reflejos, siendo crítica en "misión crítica" para evitar colisiones.'
+            }, {
+                id: 19,
+                text: '¿Cómo soluciona CXL el problema de la "duplicación de datos" en sistemas de visión artificial?',
+                options: [
+                    'Mediante el uso de pre-fetchers que anticipan la carga.',
+                    'Mediante el acceso dinámico de varias CPUs al mismo banco.',
+                    'Mediante el aumento de la velocidad de bus a 12,800 MT/s.',
+                    'Mediante la compresión horizontal de los módulos físicos.',
+                    'Mediante la implementación de ECC avanzado en cada NPU.'
+                ],
+                correctIndex: 1,
+                justification: 'CXL permite que varias CPUs, GPUs y NPUs accedan al mismo banco de memoria externo, "eliminando la duplicación de datos" que ocurriría si cada procesador tuviera su propia RAM dedicada.'
+            }, {
+                id: 20,
+                text: '¿Qué acción es obligatoria realizar antes de posicionar los contactos del módulo CAMM2 sobre la placa base?',
+                options: [
+                    'Arrancar en BIOS industrial para verificar el voltaje.',
+                    'Aplicar torque uniforme en los tornillos de retención.',
+                    'Desconectar energía y disipar estática del chasis.',
+                    'Mapear el banco externo como pool en el hipervisor.',
+                    'Programar reglas para derivar memoria dinámicamente.'
+                ],
+                correctIndex: 2,
+                justification: 'El primer paso del despliegue (Aislamiento) exige "Desconectar energía y disipar estática del chasis" antes de cualquier manipulación física.'
+            }];
+
+            // ==================== ESTADO DE LA APLICACIÓN ====================
+            const TOTAL_QUESTIONS = questionsData.length;
+            let shuffledQuestions = []; // preguntas en orden aleatorio
+            let userAnswers = {}; // { questionId: { selectedIndex, isCorrect } }
+            let currentIndex = 0; // índice actual en shuffledQuestions
+            let quizFinished = false;
+
+            // ==================== ELEMENTOS DOM ====================
+            const mainContent = document.getElementById('mainContent');
+            const resultsScreen = document.getElementById('resultsScreen');
+            const progressSection = document.getElementById('progressSection');
+            const questionText = document.getElementById('questionText');
+            const optionsList = document.getElementById('optionsList');
+            const justificationBox = document.getElementById('justificationBox');
+            const justLabel = document.getElementById('justLabel');
+            const justText = document.getElementById('justText');
+            const qIndicatorText = document.getElementById('qIndicatorText');
+            const respondidasCount = document.getElementById('respondidasCount');
+            const progressBarFill = document.getElementById('progressBarFill');
+            const btnPrev = document.getElementById('btnPrev');
+            const btnNext = document.getElementById('btnNext');
+            const btnFinish = document.getElementById('btnFinish');
+            const btnRestart = document.getElementById('btnRestart');
+            const resultsCircle = document.getElementById('resultsCircle');
+            const resultsPercentage = document.getElementById('resultsPercentage');
+            const resultsSummary = document.getElementById('resultsSummary');
+            const resultsEmoji = document.getElementById('resultsEmoji');
+            const questionIndicator = document.getElementById('questionIndicator');
+
+            // ==================== FUNCIONES DE BARAJE ====================
+            function shuffleArray(arr) {
+                const a = arr.slice();
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]];
+                }
+                return a;
+            }
+
+            function prepareShuffledQuestions() {
+                // Barajar orden de preguntas
+                const shuffled = shuffleArray(questionsData);
+                // Para cada pregunta, barajar opciones y recalcular correctIndex
+                return shuffled.map(q => {
+                    const originalOptions = q.options.slice();
+                    const originalCorrectIndex = q.correctIndex;
+                    const correctText = originalOptions[originalCorrectIndex];
+                    // Crear array de índices y barajar
+                    const indices = originalOptions.map((_, i) => i);
+                    const shuffledIndices = shuffleArray(indices);
+                    const newOptions = shuffledIndices.map(i => originalOptions[i]);
+                    const newCorrectIndex = newOptions.indexOf(correctText);
+                    return {
+                        id: q.id,
+                        text: q.text,
+                        options: newOptions,
+                        correctIndex: newCorrectIndex,
+                        justification: q.justification,
+                        originalId: q.id
+                    };
+                });
+            }
+
+            // ==================== INICIALIZAR / REINICIAR ====================
+            function initializeQuiz() {
+                shuffledQuestions = prepareShuffledQuestions();
+                userAnswers = {};
+                currentIndex = 0;
+                quizFinished = false;
+                resultsScreen.classList.remove('active');
+                mainContent.style.display = 'flex';
+                progressSection.style.display = 'block';
+                updateProgressUI();
+                renderQuestion(currentIndex);
+            }
+
+            // ==================== ACTUALIZAR UI DE PROGRESO ====================
+            function updateProgressUI() {
+                const answeredCount = Object.keys(userAnswers).length;
+                const progressPercent = Math.round((answeredCount / TOTAL_QUESTIONS) * 100);
+                respondidasCount.textContent = answeredCount + ' / ' + TOTAL_QUESTIONS + ' respondidas';
+                progressBarFill.style.width = progressPercent + '%';
+                qIndicatorText.textContent = 'Pregunta ' + (currentIndex + 1) + ' de ' + TOTAL_QUESTIONS;
+            }
+
+            // ==================== RENDERIZAR PREGUNTA ====================
+            function renderQuestion(index) {
+                if (index < 0 || index >= TOTAL_QUESTIONS) return;
+                currentIndex = index;
+                const q = shuffledQuestions[index];
+                const qId = q.id;
+                const answered = userAnswers.hasOwnProperty(qId);
+                const answerData = userAnswers[qId] || null;
+
+                // Actualizar indicador
+                qIndicatorText.textContent = 'Pregunta ' + (index + 1) + ' de ' + TOTAL_QUESTIONS;
+                questionIndicator.style.display = 'inline-flex';
+
+                // Enunciado
+                questionText.innerHTML = q.text;
+
+                // Opciones
+                optionsList.innerHTML = '';
+                const letters = ['A', 'B', 'C', 'D', 'E'];
+                q.options.forEach((optText, optIndex) => {
+                    const li = document.createElement('li');
+                    li.className = 'option-item';
+                    li.setAttribute('data-index', optIndex);
+
+                    const letterSpan = document.createElement('span');
+                    letterSpan.className = 'option-letter';
+                    letterSpan.textContent = letters[optIndex];
+
+                    const textSpan = document.createElement('span');
+                    textSpan.className = 'option-text';
+                    textSpan.textContent = optText;
+
+                    const iconSpan = document.createElement('span');
+                    iconSpan.className = 'option-icon';
+
+                    li.appendChild(letterSpan);
+                    li.appendChild(textSpan);
+                    li.appendChild(iconSpan);
+
+                    // Si ya fue respondida
+                    if (answered) {
+                        li.classList.add('disabled');
+                        if (optIndex === q.correctIndex) {
+                            li.classList.add('correct');
+                        }
+                        if (optIndex === answerData.selectedIndex && optIndex !== q.correctIndex) {
+                            li.classList.add('incorrect');
+                        }
+                        // Si el usuario no acertó, también resaltar la correcta
+                        if (!answerData.isCorrect && optIndex === q.correctIndex) {
+                            li.classList.add('reveal-correct');
+                            // Asegurar que no tenga también incorrect
+                            if (optIndex === answerData.selectedIndex) {
+                                li.classList.remove('reveal-correct');
+                                li.classList.add('incorrect');
+                            }
+                        }
+                    } else {
+                        // No respondida: permitir clic
+                        li.addEventListener('click', function() {
+                            handleOptionSelect(q, optIndex);
+                        });
+                    }
+
+                    optionsList.appendChild(li);
+                });
+
+                // Justificación
+                if (answered) {
+                    justificationBox.classList.add('visible');
+                    if (answerData.isCorrect) {
+                        justificationBox.classList.add('correct-just');
+                        justificationBox.classList.remove('incorrect-just');
+                        justLabel.textContent = '✅ Correcto – Justificación';
+                    } else {
+                        justificationBox.classList.remove('correct-just');
+                        justificationBox.classList.add('incorrect-just');
+                        justLabel.textContent = '❌ Incorrecto – Justificación';
+                    }
+                    justText.textContent = q.justification;
+                } else {
+                    justificationBox.classList.remove('visible', 'correct-just', 'incorrect-just');
+                    justLabel.textContent = 'Justificación';
+                    justText.textContent = '';
+                }
+
+                // Botones de navegación
+                btnPrev.disabled = (currentIndex === 0);
+                if (currentIndex === TOTAL_QUESTIONS - 1) {
+                    btnNext.textContent = 'Finalizar →';
+                    btnNext.classList.add('btn-finish');
+                } else {
+                    btnNext.textContent = 'Siguiente →';
+                    btnNext.classList.remove('btn-finish');
+                }
+
+                updateProgressUI();
+
+                // Scroll suave al inicio de la tarjeta
+                document.getElementById('appContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            // ==================== MANEJAR SELECCIÓN DE OPCIÓN ====================
+            function handleOptionSelect(questionObj, selectedIndex) {
+                const qId = questionObj.id;
+                if (userAnswers.hasOwnProperty(qId)) return; // ya respondida
+
+                const isCorrect = (selectedIndex === questionObj.correctIndex);
+                userAnswers[qId] = {
+                    selectedIndex: selectedIndex,
+                    isCorrect: isCorrect
+                };
+
+                // Re-renderizar la pregunta actual para mostrar feedback inmediato
+                renderQuestion(currentIndex);
+
+                // Pequeño retraso para que el usuario vea el feedback, luego avanzar automáticamente (opcional)
+                // No avanzamos automáticamente; el usuario decide cuándo navegar.
+            }
+
+            // ==================== NAVEGACIÓN ====================
+            function goToNext() {
+                if (currentIndex < TOTAL_QUESTIONS - 1) {
+                    renderQuestion(currentIndex + 1);
+                } else {
+                    // Última pregunta: finalizar
+                    finishQuiz();
+                }
+            }
+
+            function goToPrev() {
+                if (currentIndex > 0) {
+                    renderQuestion(currentIndex - 1);
+                }
+            }
+
+            // ==================== FINALIZAR CUESTIONARIO ====================
+            function finishQuiz() {
+                quizFinished = true;
+                const answeredCount = Object.keys(userAnswers).length;
+                const correctCount = Object.values(userAnswers).filter(a => a.isCorrect).length;
+                const percentage = answeredCount > 0 ? Math.round((correctCount / TOTAL_QUESTIONS) * 100) : 0;
+
+                // Ocultar contenido de preguntas
+                mainContent.style.display = 'none';
+                progressSection.style.display = 'none';
+                resultsScreen.classList.add('active');
+
+                // Configurar círculo de resultados
+                resultsCircle.style.setProperty('--pct', percentage * 3.6 + 'deg');
+                resultsCircle.classList.remove('excellent', 'good', 'fair', 'poor');
+                if (percentage >= 90) resultsCircle.classList.add('excellent');
+                else if (percentage >= 70) resultsCircle.classList.add('good');
+                else if (percentage >= 50) resultsCircle.classList.add('fair');
+                else resultsCircle.classList.add('poor');
+
+                resultsPercentage.textContent = percentage;
+
+                // Emoji y resumen
+                let emoji, mensaje;
+                if (percentage >= 90) {
+                    emoji = '🏆';
+                    mensaje = '¡Excelente! Dominas los estándares CAMM2, CXL y DDR6.';
+                } else if (percentage >= 70) {
+                    emoji = '👍';
+                    mensaje = 'Muy buen trabajo. Tienes una base sólida en los estándares 2026.';
+                } else if (percentage >= 50) {
+                    emoji = '📚';
+                    mensaje = 'Vas por buen camino. Repasa las justificaciones para afianzar conceptos.';
+                } else {
+                    emoji = '💪';
+                    mensaje = 'Sigue practicando. Cada error es una oportunidad de aprendizaje.';
+                }
+                resultsEmoji.textContent = emoji;
+                resultsSummary.innerHTML =
+                    '<strong>' + correctCount + ' aciertos</strong> de ' + TOTAL_QUESTIONS +
+                    ' preguntas.<br>Has respondido <strong>' + answeredCount + '</strong> de ' + TOTAL_QUESTIONS +
+                    '.<br>' + mensaje;
+
+                // Scroll a resultados
+                resultsScreen.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            // ==================== EVENT LISTENERS ====================
+            btnNext.addEventListener('click', goToNext);
+            btnPrev.addEventListener('click', goToPrev);
+            btnFinish.addEventListener('click', function() {
+                if (Object.keys(userAnswers).length === 0) {
+                    // Sin respuestas: preguntar si quiere salir
+                    if (confirm(
+                            'No has respondido ninguna pregunta aún. ¿Quieres finalizar la práctica de todos modos? Verás un 0%.'
+                            )) {
+                        finishQuiz();
+                    }
+                } else {
+                    finishQuiz();
+                }
+            });
+            btnRestart.addEventListener('click', function() {
+                initializeQuiz();
+                document.getElementById('appContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            // Atajos de teclado (solo cuando el cuestionario está activo)
+            document.addEventListener('keydown', function(e) {
+                if (quizFinished) return;
+                // Flecha derecha = siguiente
+                if (e.key === 'ArrowRight' && !e.ctrlKey && !e.altKey && !e.metaKey) {
+                    e.preventDefault();
+                    goToNext();
+                }
+                // Flecha izquierda = anterior
+                if (e.key === 'ArrowLeft' && !e.ctrlKey && !e.altKey && !e.metaKey) {
+                    e.preventDefault();
+                    goToPrev();
+                }
+                // Teclas A-E para seleccionar opción (solo si no está respondida)
+                if (!quizFinished && currentIndex >= 0 && currentIndex < TOTAL_QUESTIONS) {
+                    const q = shuffledQuestions[currentIndex];
+                    if (!userAnswers.hasOwnProperty(q.id)) {
+                        const keyMap = { 'a': 0, 'b': 1, 'c': 2, 'd': 3, 'e': 4 };
+                        const pressed = e.key.toLowerCase();
+                        if (keyMap.hasOwnProperty(pressed) && keyMap[pressed] < q.options.length) {
+                            e.preventDefault();
+                            handleOptionSelect(q, keyMap[pressed]);
+                        }
+                    }
+                }
+            });
+
+            // ==================== INICIAR ====================
+            initializeQuiz();
+        })();
+    </script>
+</body>
+</html>
